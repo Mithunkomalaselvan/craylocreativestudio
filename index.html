@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Desktop — Craylo Creative Studio</title>
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Import Poppins & Caveat (Handwriting Font) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==================== GLOBAL STYLES ==================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      background-color: #000000;
+      color: #ffffff;
+      position: relative;
+    }
+
+    /* ==================== TOP RIGHT MUTE BUTTON ==================== */
+    .audio-control-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100000;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .audio-control-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.05);
+    }
+
+    .audio-control-btn i {
+      font-size: 16px;
+    }
+
+    /* ==================== PIXEL REVEAL DESKTOP BACKGROUND ==================== */
+    .bg-pixel-reveal-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-pixel-reveal-container img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bg-pixel-reveal-container canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Dark Overlay for Wallpaper readability */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ==================== DESKTOP AREA ==================== */
+    .desktop {
+      position: absolute;
+      top: 0;
+      bottom: 110px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: calc(100% - 110px);
+      z-index: 2;
+    }
+
+    .folder-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .desktop-icon {
+      width: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: grab;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: background 0.2s ease, transform 0.1s ease;
+      touch-action: none;
+      position: absolute;
+    }
+
+    .desktop-icon:active {
+      cursor: grabbing;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .desktop-icon:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .desktop-icon i {
+      font-size: 50px;
+      color: #64b5f6;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.4));
+      pointer-events: none;
+    }
+
+    .desktop-icon span {
+      font-size: 12px;
+      text-align: center;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+      font-weight: 500;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Fixed Positions on Desktop Screens */
+    @media (min-width: 601px) {
+      #icon-about { top: 18%; left: 22%; }
+      #icon-services { top: 25%; right: 20%; }
+      #icon-projects { bottom: 22%; left: 30%; }
+      #icon-clients { bottom: 18%; right: 25%; }
+    }
+
+    /* Mobile Aligned Layout */
+    @media (max-width: 600px) {
+      .folder-container {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90vw;
+        height: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .desktop-icon {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 76px;
+        padding: 8px 4px;
+      }
+
+      .desktop-icon i { font-size: 38px; }
+      .desktop-icon span { font-size: 11px; }
+    }
+
+    /* ==================== STICKY NOTE STYLES (DESKTOP ONLY, REMOVED ON MOBILE) ==================== */
+    .sticky-note {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      width: 220px;
+      min-height: 180px;
+      background: linear-gradient(135deg, #fff7b1 0%, #ffe96f 100%);
+      color: #2c2c2c;
+      padding: 24px 20px 20px 20px;
+      border-radius: 4px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 2px 2px 5px rgba(0,0,0,0.1);
+      cursor: grab;
+      z-index: 10;
+      touch-action: none;
+      transform: rotate(-3deg);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-top: 25px solid rgba(240, 220, 100, 0.6); /* Tape effect */
+    }
+
+    .sticky-note:hover {
+      transform: rotate(-2deg) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .sticky-note:active {
+      cursor: grabbing;
+    }
+
+    .sticky-note-text {
+      font-family: 'Caveat', cursive;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      color: #1a1a1a;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 600px) {
+      .sticky-note {
+        display: none !important;
+      }
+    }
+
+    /* ==================== DRAGGABLE WINDOWS ==================== */
+    .window {
+      position: absolute;
+      width: 780px;
+      max-width: 92vw;
+      height: 540px;
+      max-height: 80vh;
+      background: rgba(20, 22, 33, 0.9);
+      backdrop-filter: blur(35px);
+      -webkit-backdrop-filter: blur(35px);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.92);
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      touch-action: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    /* Initial Window Positions */
+    #window-about { top: calc(50% - 260px); left: calc(50% - 390px); }
+    #window-services { top: calc(50% - 270px); left: calc(50% - 390px); width: 780px; height: 540px; }
+    #window-projects { top: calc(50% - 270px); left: calc(50% - 440px); width: 880px; height: 600px; }
+    #window-clients { top: calc(50% - 270px); left: calc(50% - 390px); }
+
+    .window.active {
+      opacity: 1;
+      pointer-events: all;
+      transform: scale(1) translateY(0);
+    }
+
+    .window.from-hero-anim {
+      animation: openFromHero 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes openFromHero {
+      0% {
+        opacity: 0;
+        transform: scale(0.2) translateY(-180px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .window.maximized {
+      top: 10px !important;
+      left: 10px !important;
+      width: calc(100vw - 20px) !important;
+      height: calc(100vh - 120px) !important;
+      max-width: none !important;
+      max-height: none !important;
+      border-radius: 16px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .window-header {
+      height: 38px;
+      background: rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      position: relative;
+      border-radius: 12px 12px 0 0;
+      cursor: grab;
+      z-index: 10;
+    }
+
+    .window-header:active {
+      cursor: grabbing;
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .dot.close { background: #ff5f56; border: 1px solid #e0443e; }
+    .dot.minimize { background: #ffbd2e; border: 1px solid #dea123; }
+    .dot.maximize { background: #27c93f; border: 1px solid #1aab29; }
+
+    .window-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+    }
+
+    .window-content {
+      overflow-y: auto;
+      flex: 1;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #e0e0e0;
+      user-select: text;
+      scroll-behavior: smooth;
+    }
+
+    /* ==================== MOBILE FULLSCREEN WINDOW OVERRIDE ==================== */
+    @media (max-width: 600px) {
+      .window {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-width: none !important;
+        max-height: none !important;
+        border-radius: 0 !important;
+        border: none !important;
+      }
+
+      .window-header {
+        height: 54px;
+        padding: 0 16px;
+        border-radius: 0 !important;
+        background: rgba(15, 17, 26, 0.95);
+      }
+
+      /* Hide Desktop Traffic Lights on Mobile */
+      .window-header .traffic-lights {
+        display: none !important;
+      }
+
+      /* Mobile Back Button Icon */
+      .window-header .mobile-back-btn {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        font-size: 16px;
+        cursor: pointer;
+        z-index: 15;
+        transition: background 0.2s ease;
+      }
+
+      .window-header .mobile-back-btn:active {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .window-title {
+        font-size: 14px;
+      }
+    }
+
+    /* Hide Mobile Back Button by default on Desktop */
+    .mobile-back-btn {
+      display: none;
+    }
+
+    /* ==================== CRAYLO ABOUT PAGE STYLES ==================== */
+    .craylo-wrapper {
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      min-height: 100%;
+      width: 100%;
+    }
+
+    .craylo-wrapper .hero {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      border-bottom: 1px solid #1A1A1A;
+    }
+
+    .craylo-wrapper .canvas-container {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.65;
+    }
+
+    .craylo-wrapper .canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .craylo-wrapper .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(10, 10, 10, 0.75) 0%, rgba(10, 10, 10, 0.45) 60%, rgba(10, 10, 10, 0.1) 100%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .craylo-wrapper .hero-content {
+      position: relative;
+      z-index: 20;
+      max-width: 800px;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+
+    .craylo-wrapper .badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      color: #FFFFFF;
+    }
+
+    .craylo-wrapper .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+
+    .craylo-wrapper .hero h1 span {
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    /* Auto Scrolling Ticker Bar for About Tab */
+    .craylo-wrapper .ticker-bar {
+      width: 100%;
+      overflow: hidden;
+      background: #7000FF;
+      border-top: 1px solid #821DFF;
+      border-bottom: 1px solid #821DFF;
+      padding: 1rem 0;
+      white-space: nowrap;
+      display: flex;
+      box-shadow: 0 0 25px rgba(112, 0, 255, 0.3);
+    }
+
+    .craylo-wrapper .ticker-track {
+      display: flex;
+      gap: 3.5rem;
+      animation: marquee 25s linear infinite;
+    }
+
+    .craylo-wrapper .ticker-item {
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .craylo-wrapper .ticker-item strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .craylo-wrapper .ticker-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: #A366FF;
+      box-shadow: 0 0 8px #FFFFFF;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .craylo-wrapper .dark-section {
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      width: 100%;
+      padding: 4rem 1.5rem;
+    }
+
+    .craylo-wrapper .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .craylo-wrapper .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .craylo-wrapper .card {
+      background-color: #121212;
+      border: 1px solid #262626;
+      border-radius: 16px;
+      padding: 1.75rem;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .craylo-wrapper .card:hover {
+      transform: translateY(-6px);
+      border-color: #FFFFFF;
+      box-shadow: 0 20px 40px rgba(255, 255, 255, 0.05);
+    }
+
+    .craylo-wrapper .card-number {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: #737373;
+      margin-bottom: 1rem;
+      display: block;
+      transition: color 0.3s ease;
+    }
+
+    .craylo-wrapper .card:hover .card-number {
+      color: #FFFFFF;
+    }
+
+    .craylo-wrapper .card h3 {
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .craylo-wrapper .card p {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #A3A3A3;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+    }
+
+    .craylo-wrapper .company-story {
+      border-top: 1px solid #262626;
+      padding-top: 3.5rem;
+      text-align: center;
+    }
+
+    .craylo-wrapper .company-story p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.8;
+      font-weight: 300;
+      color: #D4D4D4;
+      max-width: 750px;
+      margin: 0 auto;
+      letter-spacing: -0.02em;
+    }
+
+    .craylo-wrapper .company-story strong {
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    /* ==================== FUTRYX SERVICES STYLES (INTEGRATED) ==================== */
+    .services-wrapper {
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      min-height: 100%;
+      width: 100%;
+    }
+
+    .services-wrapper .hero {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      background-color: rgb(10, 10, 10);
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .services-wrapper .reactive-canvas-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .services-wrapper .reactive-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .services-wrapper .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      pointer-events: none;
+    }
+
+    .services-wrapper .badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background-color: rgba(112, 0, 255, 0.15);
+      border: 1px solid rgba(112, 0, 255, 0.4);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-transform: lowercase;
+      color: #FFFFFF;
+      margin-bottom: 1.5rem;
+      pointer-events: auto;
+    }
+
+    .services-wrapper .hero-title {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .services-wrapper .hero-subtitle {
+      margin-top: 1.2rem;
+      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.75);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .services-wrapper .reveal-section {
+      position: relative;
+      width: 100%;
+      background-color: #FFFFFF;
+      color: #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 40px;
+      box-sizing: border-box;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .services-wrapper .section-heading {
+      font-size: clamp(1rem, 1.2vw, 1.2rem);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #7000FF;
+      margin-bottom: 30px;
+    }
+
+    .services-wrapper .hover-image-box {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 180px;
+      height: 180px;
+      border-radius: 16px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.95);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .services-wrapper .hover-image-box.active {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .services-wrapper .hover-img-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .services-wrapper .hover-img-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .services-wrapper .reveal-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .services-wrapper .reveal-item-wrap {
+      cursor: pointer;
+      width: 100%;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      padding-bottom: 20px;
+    }
+
+    .services-wrapper .reveal-text-container {
+      position: relative;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.25em;
+      letter-spacing: -0.03em;
+    }
+
+    .services-wrapper .reveal-span {
+      display: block;
+      color: #8C929A;
+      transition: color 0.2s ease;
+    }
+
+    .services-wrapper .expandable-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+
+    .services-wrapper .reveal-item-wrap.expanded .expandable-content {
+      max-height: 400px;
+      opacity: 1;
+      margin-top: 16px;
+    }
+
+    .services-wrapper .expandable-text {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: #33383E;
+      line-height: 1.75;
+      max-width: 850px;
+    }
+
+    /* ==================== REDESIGNED PROJECTS & STACK WINDOW STYLES (IMMERSIVE SHOWCASE) ==================== */
+    .projects-window-wrapper {
+      background-color: #07070a;
+      color: #FFFFFF;
+      min-height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .projects-window-wrapper .projects-hero {
+      position: relative;
+      padding: 30px 30px 20px 30px;
+      background: linear-gradient(180deg, rgba(112, 0, 255, 0.15) 0%, rgba(7, 7, 10, 0.95) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .projects-window-wrapper .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .projects-window-wrapper .projects-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      background-color: rgba(112, 0, 255, 0.2);
+      border: 1px solid rgba(112, 0, 255, 0.5);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #d1a3ff;
+    }
+
+    .projects-window-wrapper .projects-main-title {
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .projects-window-wrapper .projects-main-title span {
+      color: #9d4edd;
+    }
+
+    .projects-window-wrapper .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .projects-window-wrapper .filter-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background-color: rgba(255, 255, 255, 0.03);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      text-transform: lowercase;
+    }
+
+    .projects-window-wrapper .filter-btn:hover {
+      background-color: rgba(112, 0, 255, 0.2);
+      border-color: rgba(112, 0, 255, 0.5);
+      color: #FFFFFF;
+    }
+
+    .projects-window-wrapper .filter-btn.active {
+      border-color: #9d4edd;
+      background-color: #7000FF;
+      color: #FFFFFF;
+      box-shadow: 0 4px 15px rgba(112, 0, 255, 0.4);
+    }
+
+    .projects-window-wrapper .showcase-container {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      flex-grow: 1;
+      height: 440px;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .projects-window-wrapper .showcase-container {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+    }
+
+    .projects-window-wrapper .showcase-viewport {
+      position: relative;
+      background: #000000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      min-height: 280px;
+    }
+
+    .projects-window-wrapper .viewport-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: scale(1.05);
+    }
+
+    .projects-window-wrapper .viewport-slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    .projects-window-wrapper .viewport-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .projects-window-wrapper .viewport-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(7,7,10,0.8) 0%, rgba(0,0,0,0.1) 60%);
+      pointer-events: none;
+    }
+
+    .projects-window-wrapper .viewport-tag-float {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      padding: 6px 12px;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #d1a3ff;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      z-index: 3;
+    }
+
+    .projects-window-wrapper .showcase-list {
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      background: #0a0a0f;
+    }
+
+    .projects-window-wrapper .showcase-item {
+      padding: 22px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: background 0.25s ease, padding-left 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .projects-window-wrapper .showcase-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #7000FF;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .projects-window-wrapper .showcase-item:hover {
+      background: rgba(255, 255, 255, 0.02);
+      padding-left: 28px;
+    }
+
+    .projects-window-wrapper .showcase-item.active {
+      background: rgba(112, 0, 255, 0.08);
+      padding-left: 28px;
+    }
+
+    .projects-window-wrapper .showcase-item.active::before {
+      opacity: 1;
+    }
+
+    .projects-window-wrapper .showcase-item.hidden {
+      display: none !important;
+    }
+
+    .projects-window-wrapper .item-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .projects-window-wrapper .item-category {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9d4edd;
+    }
+
+    .projects-window-wrapper .item-number {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .projects-window-wrapper .item-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .projects-window-wrapper .item-snippet {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .projects-window-wrapper .item-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .projects-window-wrapper .item-tags {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .projects-window-wrapper .tag {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .projects-window-wrapper .item-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #d1a3ff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .projects-window-wrapper .item-link:hover {
+      color: #FFFFFF;
+    }
+
+    /* ==================== CRAYLO CLIENTS STYLES ==================== */
+    .craylo-testimonials {
+      background-color: #FFFFFF;
+      color: #000000;
+      min-height: 100%;
+      width: 100%;
+    }
+
+    .craylo-testimonials .hero {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      border-bottom: 1px solid #1A1A1A;
+    }
+
+    .craylo-testimonials .spin-container {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.90;
+      perspective: 1200px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .craylo-testimonials .spin-stage {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+    }
+
+    .craylo-testimonials .orbit-card {
+      position: absolute;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4);
+      will-change: left, top, transform;
+      pointer-events: none;
+    }
+
+    .craylo-testimonials .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.5) 60%, rgba(10, 10, 10, 0.2) 100%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .craylo-testimonials .hero-content {
+      position: relative;
+      z-index: 20;
+      max-width: 800px;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+
+    .craylo-testimonials .badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      color: #FFFFFF;
+    }
+
+    .craylo-testimonials .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+
+    .craylo-testimonials .hero h1 span {
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .craylo-testimonials .ticker-bar {
+      width: 100%;
+      overflow: hidden;
+      background: #7000FF;
+      border-top: 1px solid #821DFF;
+      border-bottom: 1px solid #821DFF;
+      padding: 1rem 0;
+      white-space: nowrap;
+      display: flex;
+      box-shadow: 0 0 25px rgba(112, 0, 255, 0.3);
+    }
+
+    .craylo-testimonials .ticker-track {
+      display: flex;
+      gap: 3.5rem;
+      animation: marquee 25s linear infinite;
+    }
+
+    .craylo-testimonials .ticker-item {
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .craylo-testimonials .ticker-item strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .craylo-testimonials .ticker-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: #A366FF;
+      box-shadow: 0 0 8px #FFFFFF;
+    }
+
+    .craylo-testimonials .light-section {
+      background-color: #FFFFFF;
+      color: #000000;
+      width: 100%;
+      padding: 4rem 0 3rem 0;
+      overflow: hidden;
+    }
+
+    .craylo-testimonials .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 0 1.5rem;
+    }
+
+    .craylo-testimonials .section-title h2 {
+      font-size: 1.75rem;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      color: #000000;
+    }
+
+    .craylo-testimonials .section-title p {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #666666;
+      margin-top: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .craylo-testimonials .coverflow-root {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1600px;
+      overflow: hidden;
+      outline: none;
+      user-select: none;
+    }
+
+    .craylo-testimonials .coverflow-stage {
+      position: relative;
+      width: 340px;
+      height: 350px;
+      transform-style: preserve-3d;
+    }
+
+    .craylo-testimonials .coverflow-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 340px;
+      height: 340px;
+      background-color: #FFFFFF;
+      border: 1px solid #E5E5E5;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06), 0 5px 15px rgba(0, 0, 0, 0.03);
+      padding: 3rem 1.5rem 1.5rem 1.5rem;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .craylo-testimonials .card-avatar-wrapper {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 3px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      z-index: 10;
+    }
+
+    .craylo-testimonials .card-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .craylo-testimonials .card-stars {
+      color: #FFB800;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-top: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .craylo-testimonials .card-review {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #404040;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .craylo-testimonials .card-author {
+      border-top: 1px solid #EAEAEA;
+      width: 100%;
+      padding-top: 0.85rem;
+      margin-top: 0.85rem;
+    }
+
+    .craylo-testimonials .card-author h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #000000;
+      letter-spacing: -0.01em;
+    }
+
+    .craylo-testimonials .card-author span {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: #737373;
+      display: block;
+      margin-top: 0.1rem;
+    }
+
+    .craylo-testimonials .company-story {
+      border-top: 1px solid #E5E5E5;
+      padding-top: 3.5rem;
+      margin-top: 2rem;
+      text-align: center;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    .craylo-testimonials .company-story p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.8;
+      font-weight: 300;
+      color: #333333;
+      max-width: 750px;
+      margin: 0 auto;
+      letter-spacing: -0.02em;
+    }
+
+    .craylo-testimonials .company-story strong {
+      color: #000000;
+      font-weight: 500;
+    }
+
+    /* ==================== BOTTOM DOCK ==================== */
+    .dock-container {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99999;
+      width: auto;
+      max-width: 95vw;
+    }
+
+    .dock {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      padding: 12px 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .dock-item {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-size: 20px;
+      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    .dock-item:hover {
+      transform: scale(1.25) translateY(-8px);
+    }
+
+    .dock-item.phone { background: linear-gradient(135deg, #34c759, #248a3d); }
+    .dock-item.mail { background: linear-gradient(135deg, #007aff, #0040dd); }
+    .dock-item.instagram { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .dock-item.pinterest { background: linear-gradient(135deg, #e60023, #ad001a); }
+    .dock-item.facebook { background: linear-gradient(135deg, #1877f2, #0c5dc9); }
+
+    .dock-item::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      top: -35px;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .dock-item:hover::after {
+      opacity: 1;
+    }
+
+    @media (max-width: 480px) {
+      .dock-container { bottom: 24px; }
+      .dock { gap: 8px; padding: 8px 12px; }
+      .dock-item { width: 42px; height: 42px; font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP RIGHT MUTE / AUDIO CONTROL BUTTON -->
+  <button class="audio-control-btn" id="audioToggleBtn" title="Toggle Mute / Background Audio">
+    <i class="fa-solid fa-volume-xmark" id="audioIcon"></i>
+  </button>
+
+  <!-- PIXEL REVEAL DESKTOP BACKGROUND -->
+  <div class="bg-pixel-reveal-container" id="bg-pixel-container">
+    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2000&auto=format&fit=crop" alt="Desktop Background" id="bg-pixel-img" />
+    <canvas id="bg-pixel-canvas"></canvas>
+  </div>
+
+  <!-- DESKTOP AREA -->
+  <main class="desktop" id="desktop">
+    <div class="folder-container">
+      <div class="desktop-icon" id="icon-about" onclick="openWindow('about')">
+        <i class="fa-solid fa-folder"></i>
+        <span>About</span>
+      </div>
+      <div class="desktop-icon" id="icon-services" onclick="openWindow('services')">
+        <i class="fa-solid fa-folder"></i>
+        <span>Services</span>
+      </div>
+      <div class="desktop-icon" id="icon-projects" onclick="openWindow('projects')">
+        <i class="fa-solid fa-folder"></i>
+        <span>Projects</span>
+      </div>
+      <div class="desktop-icon" id="icon-clients" onclick="openWindow('clients')">
+        <i class="fa-solid fa-folder"></i>
+        <span>Our Clients</span>
+      </div>
+    </div>
+
+    <!-- DRAGGABLE STICKY NOTE (Hidden on mobile via media query) -->
+    <div class="sticky-note" id="stickyNote">
+      <div class="sticky-note-text">this website is under construction</div>
+    </div>
+  </main>
+
+  <!-- WINDOW MODALS -->
+
+  <!-- 1. ABOUT WINDOW -->
+  <div id="window-about" class="window" onclick="bringToFront(this)">
+    <div class="window-header">
+      <button class="mobile-back-btn" onclick="closeWindow('about')">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <div class="traffic-lights">
+        <span class="dot close" onclick="closeWindow('about')"></span>
+        <span class="dot minimize" onclick="closeWindow('about')"></span>
+        <span class="dot maximize" onclick="toggleMaximize('about')"></span>
+      </div>
+      <span class="window-title">About Us — Craylo Creative Studio</span>
+    </div>
+    <div class="window-content">
+      <div class="craylo-wrapper">
+        <section class="hero">
+          <div class="canvas-container" id="canvas-container">
+            <canvas id="spiral-canvas"></canvas>
+          </div>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <div class="badge">About Craylo Creative Studio</div>
+            <h1>Designed to redefine standards. <span>Built for speed.</span></h1>
+          </div>
+        </section>
+
+        <!-- ELECTRIC PURPLE AUTO-SCROLLING TEXT MARQUEE -->
+        <div class="ticker-bar">
+          <div class="ticker-track">
+            <div class="ticker-item"><strong>Precision</strong> Driven Architecture <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>Extreme</strong> Minimalism <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>Zero</strong> Friction Scaling <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>High</strong> Performance Execution <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>Craylo</strong> Creative Studio <span class="ticker-dot"></span></div>
+
+            <!-- Duplicate Set for Seamless Loop -->
+            <div class="ticker-item"><strong>Precision</strong> Driven Architecture <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>Extreme</strong> Minimalism <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>Zero</strong> Friction Scaling <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>High</strong> Performance Execution <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>Craylo</strong> Creative Studio <span class="ticker-dot"></span></div>
+          </div>
+        </div>
+
+        <section class="dark-section">
+          <div class="container">
+            <div class="cards-grid">
+              <div class="card">
+                <span class="card-number">01 / VISION</span>
+                <h3>Precision Driven</h3>
+                <p>Crafting digital experiences with razor-sharp execution and zero clutter.</p>
+              </div>
+
+              <div class="card">
+                <span class="card-number">02 / CRAFT</span>
+                <h3>Monochrome Power</h3>
+                <p>Stripping away noise to reveal high-contrast, timeless digital architecture.</p>
+              </div>
+
+              <div class="card">
+                <span class="card-number">03 / IMPACT</span>
+                <h3>Scale Without Friction</h3>
+                <p>Engineering robust, scalable software systems that perform under load.</p>
+              </div>
+            </div>
+
+            <div class="company-story">
+              <p>
+                At <strong>Craylo Creative Studio</strong>, we bridge the gap between abstract vision and high-performance execution. Built on extreme minimalism and technical precision, we engineer products that eliminate complexity, deliver clarity, and empower brands to lead effortlessly in a crowded digital landscape.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SERVICES WINDOW -->
+  <div id="window-services" class="window" onclick="bringToFront(this)">
+    <div class="window-header">
+      <button class="mobile-back-btn" onclick="closeWindow('services')">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <div class="traffic-lights">
+        <span class="dot close" onclick="closeWindow('services')"></span>
+        <span class="dot minimize" onclick="closeWindow('services')"></span>
+        <span class="dot maximize" onclick="toggleMaximize('services')"></span>
+      </div>
+      <span class="window-title">Services — Craylo Creative Studio</span>
+    </div>
+    <div class="window-content" id="services-window-content">
+      <div class="services-wrapper">
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="hero-host">
+          <div class="reactive-canvas-wrap">
+            <canvas id="reactiveCanvas"></canvas>
+          </div>
+          <div class="hero-content">
+            <div class="badge">expertise & offerings</div>
+            <h1 class="hero-title">crafting intelligent digital experiences</h1>
+            <p class="hero-subtitle">where high-end design meets flawless engineering.</p>
+          </div>
+        </section>
+
+        <!-- REVEAL SECTION -->
+        <section class="reveal-section" id="revealSection">
+          <h2 class="section-heading">Our Services</h2>
+
+          <!-- Floating Hover Image Box -->
+          <div class="hover-image-box" id="hoverImageBox">
+            <div class="hover-img-slide" data-index="0"><img src="https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/8e0d22a8-ac82-4893-90d8-3403f80ec600/w=800" alt="Website Development"></div>
+            <div class="hover-img-slide" data-index="1"><img src="https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/d6af07a0-4dc5-4de4-07b1-9d2ad6100000/w=800" alt="Digital Marketing"></div>
+            <div class="hover-img-slide" data-index="2"><img src="https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/c083d83a-f5a4-4434-989f-4eaa9bbe7500/w=800" alt="Branding"></div>
+            <div class="hover-img-slide" data-index="3"><img src="https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/93bad0e0-e2ab-4e21-de9c-4cb54b028f00/w=800" alt="Graphic Designing"></div>
+          </div>
+
+          <!-- Items List -->
+          <div class="reveal-list" id="revealList">
+            
+            <!-- Item 1 -->
+            <div class="reveal-item-wrap" data-index="0">
+              <div class="reveal-text-container">
+                <span class="reveal-span">Website Development</span>
+              </div>
+              <div class="expandable-content">
+                <p class="expandable-text">We engineer high-performance, custom web applications, robust enterprise platforms, and immersive e-commerce solutions. Every line of code is optimized for lightning-fast load speeds, absolute security, seamless multi-device responsiveness, and maximum conversion capabilities to elevate your digital footprint.</p>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="reveal-item-wrap" data-index="1">
+              <div class="reveal-text-container">
+                <span class="reveal-span">Digital Marketing</span>
+              </div>
+              <div class="expandable-content">
+                <p class="expandable-text">Accelerate business growth with comprehensive, data-backed digital strategies. From advanced search engine optimization (SEO) and performance-driven paid ad campaigns to targeted social media management and high-converting funnel design, we position your brand directly in front of high-value prospects.</p>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="reveal-item-wrap" data-index="2">
+              <div class="reveal-text-container">
+                <span class="reveal-span">Branding</span>
+              </div>
+              <div class="expandable-content">
+                <p class="expandable-text">Build an enduring corporate identity that commands authority and loyalty. We conceptualize holistic brand ecosystems—including distinct positioning frameworks, comprehensive visual style guides, and memorable logo architectures—ensuring your core values resonate deeply across every consumer touchpoint.</p>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="reveal-item-wrap" data-index="3">
+              <div class="reveal-text-container">
+                <span class="reveal-span">Graphic Designing</span>
+              </div>
+              <div class="expandable-content">
+                <p class="expandable-text">Transform complex concepts into striking visual communication assets. Our creative suite delivers polished marketing collateral, dynamic UI interface elements, social media graphics, and premium promotional materials engineered to captivate audiences and visually articulate your unique market value.</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PROJECTS WINDOW -->
+  <div id="window-projects" class="window" onclick="bringToFront(this)">
+    <div class="window-header">
+      <button class="mobile-back-btn" onclick="closeWindow('projects')">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <div class="traffic-lights">
+        <span class="dot close" onclick="closeWindow('projects')"></span>
+        <span class="dot minimize" onclick="closeWindow('projects')"></span>
+        <span class="dot maximize" onclick="toggleMaximize('projects')"></span>
+      </div>
+      <span class="window-title">Projects & Stack — Craylo Creative Studio</span>
+    </div>
+    <div class="window-content" id="projects-window-content">
+      <div class="projects-window-wrapper">
+
+        <!-- CINEMATIC HERO & FILTER BAR -->
+        <div class="projects-hero">
+          <div class="hero-top-row">
+            <div class="projects-badge">
+              <i class="fa-solid fa-layer-group"></i> Featured Showcase
+            </div>
+          </div>
+          <h2 class="projects-main-title">Crafted with precision. <span>Built for impact.</span></h2>
+
+          <!-- Filter Pill Bar -->
+          <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">all</button>
+            <button class="filter-btn" data-filter="website">website</button>
+            <button class="filter-btn" data-filter="branding">branding</button>
+            <button class="filter-btn" data-filter="grapgic design">grapgic design</button>
+            <button class="filter-btn" data-filter="digital marketting">digital marketting</button>
+          </div>
+        </div>
+
+        <!-- IMMERSIVE SPLIT SHOWCASE CONTAINER -->
+        <div class="showcase-container">
+          
+          <!-- LEFT VIEWPORT CANVAS / DYNAMIC PREVIEW -->
+          <div class="showcase-viewport" id="showcase-viewport">
+            
+            <!-- Slide 1 -->
+            <div class="viewport-slide active" data-index="0">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="E-Commerce SaaS Ecosystem">
+              <div class="viewport-overlay"></div>
+              <div class="viewport-tag-float">website &middot; cloud platform</div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="viewport-slide" data-index="1">
+              <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80" alt="Fintech Dashboard Suite">
+              <div class="viewport-overlay"></div>
+              <div class="viewport-tag-float">grapgic design &middot; UI system</div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="viewport-slide" data-index="2">
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="AI Automation Campaign">
+              <div class="viewport-overlay"></div>
+              <div class="viewport-tag-float">digital marketting &middot; growth</div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="viewport-slide" data-index="3">
+              <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80" alt="Luxury Apparel Identity">
+              <div class="viewport-overlay"></div>
+              <div class="viewport-tag-float">branding &middot; identity</div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT EDITORIAL INDEX LIST -->
+          <div class="showcase-list" id="showcase-list">
+            
+            <!-- Item 1 -->
+            <div class="showcase-item active" data-index="0" data-category="website">
+              <div class="item-header-row">
+                <span class="item-category">website &middot; cloud platform</span>
+                <span class="item-number">01 / 04</span>
+              </div>
+              <h3 class="item-title">E-Commerce SaaS Ecosystem</h3>
+              <p class="item-snippet">Full-scale cloud ecommerce platform with real-time analytics, inventory management, and custom checkout flows engineered for high concurrency.</p>
+              <div class="item-footer-row">
+                <div class="item-tags">
+                  <span class="tag">React</span>
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">Node.js</span>
+                </div>
+                <a href="#" class="item-link">Explore Case <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="showcase-item" data-index="1" data-category="grapgic design">
+              <div class="item-header-row">
+                <span class="item-category">grapgic design &middot; UI system</span>
+                <span class="item-number">02 / 04</span>
+              </div>
+              <h3 class="item-title">Fintech Dashboard Suite</h3>
+              <p class="item-snippet">A cohesive design system and interactive visual assets crafted for high-volume trading environments.</p>
+              <div class="item-footer-row">
+                <div class="item-tags">
+                  <span class="tag">Figma</span>
+                  <span class="tag">Design System</span>
+                </div>
+                <a href="#" class="item-link">Explore Case <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="showcase-item" data-index="2" data-category="digital marketting">
+              <div class="item-header-row">
+                <span class="item-category">digital marketting &middot; growth</span>
+                <span class="item-number">03 / 04</span>
+              </div>
+              <h3 class="item-title">AI Growth & Conversion Campaign</h3>
+              <p class="item-snippet">Data-driven marketing funnel optimizations, multi-channel ad assets, and automated lead generation flows.</p>
+              <div class="item-footer-row">
+                <div class="item-tags">
+                  <span class="tag">Analytics</span>
+                  <span class="tag">PPC</span>
+                </div>
+                <a href="#" class="item-link">Explore Case <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="showcase-item" data-index="3" data-category="branding">
+              <div class="item-header-row">
+                <span class="item-category">branding &middot; identity</span>
+                <span class="item-number">04 / 04</span>
+              </div>
+              <h3 class="item-title">Luxury Apparel Identity</h3>
+              <p class="item-snippet">Complete visual identity and brand guidelines for an international sustainable luxury streetwear label.</p>
+              <div class="item-footer-row">
+                <div class="item-tags">
+                  <span class="tag">Strategy</span>
+                  <span class="tag">Typography</span>
+                </div>
+                <a href="#" class="item-link">Explore Case <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. OUR CLIENTS WINDOW -->
+  <div id="window-clients" class="window" onclick="bringToFront(this)">
+    <div class="window-header">
+      <button class="mobile-back-btn" onclick="closeWindow('clients')">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <div class="traffic-lights">
+        <span class="dot close" onclick="closeWindow('clients')"></span>
+        <span class="dot minimize" onclick="closeWindow('clients')"></span>
+        <span class="dot maximize" onclick="toggleMaximize('clients')"></span>
+      </div>
+      <span class="window-title">Our Clients — Craylo Creative Studio</span>
+    </div>
+    <div class="window-content" id="clients-window-content">
+      <div class="craylo-testimonials">
+
+        <!-- DARK HERO SECTION -->
+        <section class="hero" id="clients-hero-section">
+          <div class="spin-container" id="spin-container">
+            <div class="spin-stage" id="spin-stage"></div>
+          </div>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <div class="badge" id="client-stories-target">Our Clients</div>
+            <h1>Trusted by visionaries. <span>Built on proof.</span></h1>
+          </div>
+        </section>
+
+        <!-- ELECTRIC PURPLE AUTO-SCROLLING TEXT MARQUEE -->
+        <div class="ticker-bar">
+          <div class="ticker-track">
+            <div class="ticker-item"><strong>99.8%</strong> System Reliability <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>4.9/5</strong> Client Rating <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>120+</strong> Products Deployed <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>Zero</strong> Bottlenecks <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>Global</strong> Enterprise Trust <span class="ticker-dot"></span></div>
+
+            <!-- Duplicate Set for Seamless Loop -->
+            <div class="ticker-item"><strong>99.8%</strong> System Reliability <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>4.9/5</strong> Client Rating <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>120+</strong> Products Deployed <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>Zero</strong> Bottlenecks <span class="ticker-dot"></span></div>
+            <div class="ticker-item"><strong>Global</strong> Enterprise Trust <span class="ticker-dot"></span></div>
+          </div>
+        </div>
+
+        <!-- LIGHT THEME CLIENTS SECTION WITH 3D COVERFLOW GALLERY -->
+        <section class="light-section">
+          <div class="section-title">
+            <h2>What Our Partners Say</h2>
+            <p>Click any card or use your keyboard arrow keys to navigate.</p>
+          </div>
+
+          <!-- 3D COVERFLOW GALLERY -->
+          <div class="coverflow-root" id="coverflow-root" tabindex="0">
+            <div class="coverflow-stage" id="coverflow-stage"></div>
+          </div>
+
+          <!-- Company Paragraph -->
+          <div class="company-story">
+            <p>
+              Behind every partnership is a shared commitment to uncompromising quality. At <strong>Craylo Creative Studio</strong>, we don't just deliver software—we engineer lasting competitive advantages that allow ambitious teams to define their category.
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM DOCK NAV BAR (Ordered: phone, mail, insta, pinterest, facebook) -->
+  <div class="dock-container">
+    <nav class="dock">
+      <a href="tel:+1234567890" class="dock-item phone" data-tooltip="Phone">
+        <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="mailto:hello@example.com" class="dock-item mail" data-tooltip="Mail">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+      <a href="https://instagram.com" target="_blank" class="dock-item instagram" data-tooltip="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://pinterest.com" target="_blank" class="dock-item pinterest" data-tooltip="Pinterest">
+        <i class="fa-brands fa-pinterest"></i>
+      </a>
+      <a href="https://facebook.com" target="_blank" class="dock-item facebook" data-tooltip="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+    </nav>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC & AUDIO ENGINE -->
+  <script>
+    /* ==================== WEB AUDIO API AMBIENT SOUNDTRACK & SFX ==================== */
+    let audioCtx = null;
+    let isMuted = true;
+    let bgMusicInterval = null;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Play synthesized ambient background pad loop
+    function startBgMusic() {
+      if (bgMusicInterval) return;
+      
+      const playChord = () => {
+        if (isMuted || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const freqs = [130.81, 196.00, 261.63, 329.63]; // C3, G3, C4, E4 (Ambient Synth chord)
+        
+        freqs.forEach(f => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now);
+          
+          gain.gain.setValueAtTime(0, now);
+          gain.gain.linearRampToValueAtTime(0.015, now + 1.5);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 5.5);
+          
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          
+          osc.start(now);
+          osc.stop(now + 6.0);
+        });
+      };
+
+      playChord();
+      bgMusicInterval = setInterval(playChord, 5000);
+    }
+
+    function stopBgMusic() {
+      if (bgMusicInterval) {
+        clearInterval(bgMusicInterval);
+        bgMusicInterval = null;
+      }
+    }
+
+    // SFX: Window Opening Sound (Upward sweep)
+    function playOpenSfx() {
+      if (isMuted || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(587.33, now + 0.25); // A3 to D5
+
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+
+    // SFX: Window Closing Sound (Downward sweep)
+    function playCloseSfx() {
+      if (isMuted || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.exponentialRampToValueAtTime(150, now + 0.2); // A4 down to low tone
+
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.22);
+    }
+
+    // Toggle Mute / Unmute handler
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    const audioIcon = document.getElementById('audioIcon');
+
+    audioToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      initAudioContext();
+      isMuted = !isMuted;
+      
+      if (isMuted) {
+        stopBgMusic();
+        audioIcon.className = "fa-solid fa-volume-xmark";
+      } else {
+        startBgMusic();
+        audioIcon.className = "fa-solid fa-volume-high";
+      }
+    });
+
+    // Universal Click Anywhere listener to auto-start background music on first interaction
+    document.addEventListener('click', () => {
+      if (isMuted) {
+        initAudioContext();
+        isMuted = false;
+        startBgMusic();
+        audioIcon.className = "fa-solid fa-volume-high";
+      }
+    }, { once: true });
+
+
+    /* ==================== WINDOW MANAGEMENT ==================== */
+    let highestZIndex = 10;
+
+    function openWindow(id) {
+      const windowEl = document.getElementById(`window-${id}`);
+      if (windowEl) {
+        windowEl.classList.add('active');
+        bringToFront(windowEl);
+        playOpenSfx(); // SFX on open
+        
+        if (id === 'clients') {
+          windowEl.classList.remove('from-hero-anim');
+          void windowEl.offsetWidth;
+          windowEl.classList.add('from-hero-anim');
+
+          const windowContent = document.getElementById('clients-window-content');
+          const heroSection = document.getElementById('clients-hero-section');
+          if (windowContent && heroSection) {
+            windowContent.scrollTop = heroSection.offsetTop;
+          }
+
+          if (typeof updateSpinDims === 'function') setTimeout(updateSpinDims, 100);
+          const root = document.getElementById("coverflow-root");
+          if (root) setTimeout(() => root.focus(), 150);
+        }
+
+        if (id === 'about' && typeof resizeCrayloCanvas === 'function') {
+          setTimeout(resizeCrayloCanvas, 50);
+        }
+
+        if (id === 'services' && typeof resizeReactiveCanvas === 'function') {
+          setTimeout(resizeReactiveCanvas, 50);
+        }
+      }
+    }
+
+    function closeWindow(id) {
+      const windowEl = document.getElementById(`window-${id}`);
+      if (windowEl && windowEl.classList.contains('active')) {
+        windowEl.classList.remove('active');
+        windowEl.classList.remove('maximized');
+        windowEl.classList.remove('from-hero-anim');
+        playCloseSfx(); // SFX on close
+      }
+    }
+
+    function toggleMaximize(id) {
+      const windowEl = document.getElementById(`window-${id}`);
+      if (windowEl) {
+        windowEl.classList.toggle('maximized');
+        bringToFront(windowEl);
+
+        if (id === 'about' && typeof resizeCrayloCanvas === 'function') {
+          setTimeout(resizeCrayloCanvas, 300);
+        }
+        if (id === 'services' && typeof resizeReactiveCanvas === 'function') {
+          setTimeout(resizeReactiveCanvas, 300);
+        }
+        if (id === 'clients' && typeof updateSpinDims === 'function') {
+          setTimeout(updateSpinDims, 300);
+        }
+      }
+    }
+
+    function bringToFront(element) {
+      highestZIndex++;
+      element.style.zIndex = highestZIndex;
+    }
+
+    // ==================== UNIVERSAL DRAG FUNCTION ====================
+    function makeElementDraggable(element, handle = element) {
+      let active = false;
+      let currentX, currentY, initialX, initialY;
+      let isDragging = false;
+
+      handle.addEventListener("mousedown", dragStart);
+      document.addEventListener("mouseup", dragEnd);
+      document.addEventListener("mousemove", drag);
+
+      handle.addEventListener("touchstart", dragStart, { passive: false });
+      document.addEventListener("touchend", dragEnd);
+      document.addEventListener("touchmove", drag, { passive: false });
+
+      function dragStart(e) {
+        if (element.classList.contains && element.classList.contains('maximized')) return;
+        if (window.innerWidth <= 600) return; // Disable dragging on mobile screens
+        isDragging = false;
+
+        const clientX = e.type === "touchstart" ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type === "touchstart" ? e.touches[0].clientY : e.clientY;
+
+        const rect = element.getBoundingClientRect();
+        initialX = clientX - rect.left;
+        initialY = clientY - rect.top;
+
+        if (e.target === handle || handle.contains(e.target)) {
+          active = true;
+          bringToFront(element);
+        }
+      }
+
+      function dragEnd() {
+        active = false;
+      }
+
+      function drag(e) {
+        if (!active || (element.classList.contains && element.classList.contains('maximized'))) return;
+        if (window.innerWidth <= 600) return;
+        e.preventDefault();
+        isDragging = true;
+
+        const clientX = e.type === "touchmove" ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type === "touchmove" ? e.touches[0].clientY : e.clientY;
+
+        currentX = clientX - initialX;
+        currentY = clientY - initialY;
+
+        element.style.position = "absolute";
+        element.style.left = currentX + "px";
+        element.style.top = currentY + "px";
+        element.style.right = "auto";
+        element.style.bottom = "auto";
+      }
+
+      element.addEventListener('click', (e) => {
+        if (isDragging) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+    }
+
+    document.querySelectorAll('.desktop-icon').forEach(icon => makeElementDraggable(icon));
+    const stickyNote = document.getElementById('stickyNote');
+    if (stickyNote) makeElementDraggable(stickyNote);
+
+    document.querySelectorAll('.window').forEach(win => {
+      const header = win.querySelector('.window-header');
+      makeElementDraggable(win, header);
+    });
+
+    // ==================== PIXEL REVEAL WALLPAPER SCRIPT ====================
+    (function () {
+      const container = document.getElementById("bg-pixel-container");
+      const canvas = document.getElementById("bg-pixel-canvas");
+      if (!container || !canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      const CONFIG = {
+        gridSize: 22,
+        transitionColor: "#000000",
+        edgeHeight: 15,
+        duration: 2.2,
+        direction: "up"
+      };
+
+      let grid = null;
+      let startTime = null;
+      let progress = 0;
+      let rafId = null;
+
+      function cubicBezierEaseInOut(t) {
+        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      }
+
+      function rebuildGrid() {
+        const cssW = Math.max(1, container.clientWidth || window.innerWidth);
+        const cssH = Math.max(1, container.clientHeight || window.innerHeight);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(cssW * dpr);
+        canvas.height = Math.floor(cssH * dpr);
+        canvas.style.width = cssW + "px";
+        canvas.style.height = cssH + "px";
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const gs = Math.max(1, CONFIG.gridSize);
+        const cols = Math.max(1, Math.ceil(cssW / gs));
+        const rows = Math.max(1, Math.ceil(cssH / gs));
+        const cellW = cssW / cols;
+        const cellH = cssH / rows;
+
+        const eh = Math.max(0, Math.min(1, CONFIG.edgeHeight / 100));
+        const dir = CONFIG.direction;
+        const thresholds = new Float32Array(cols * rows);
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            let base = 0;
+            if (dir === "up") base = rows === 1 ? 0 : 1 - r / (rows - 1);
+            else if (dir === "down") base = rows === 1 ? 0 : r / (rows - 1);
+            else if (dir === "left") base = cols === 1 ? 0 : 1 - c / (cols - 1);
+            else base = cols === 1 ? 0 : c / (cols - 1);
+            thresholds[r * cols + c] = base * (1 - eh) + Math.random() * eh;
+          }
+        }
+        grid = { cols, rows, cellW, cellH, cssW, cssH, thresholds };
+      }
+
+      function draw() {
+        if (!ctx || !grid) return;
+        const { cols, rows, cellW, cellH, cssW, cssH, thresholds } = grid;
+        ctx.clearRect(0, 0, cssW, cssH);
+        ctx.fillStyle = CONFIG.transitionColor;
+        const padW = cellW + 1;
+        const padH = cellH + 1;
+
+        for (let r = 0; r < rows; r++) {
+          const yBase = r * cellH;
+          const rowOff = r * cols;
+          for (let c = 0; c < cols; c++) {
+            if (thresholds[rowOff + c] > progress) {
+              ctx.fillRect(c * cellW, yBase, padW, padH);
+            }
+          }
+        }
+      }
+
+      function loop(now) {
+        if (!startTime) startTime = now;
+        const elapsed = (now - startTime) / 1000;
+        const linear = Math.max(0, Math.min(1, elapsed / CONFIG.duration));
+        progress = cubicBezierEaseInOut(linear);
+        draw();
+        if (linear < 1) rafId = requestAnimationFrame(loop);
+      }
+
+      rebuildGrid();
+      draw();
+      rafId = requestAnimationFrame(loop);
+
+      window.addEventListener("resize", () => {
+        rebuildGrid();
+        draw();
+      });
+    })();
+
+    // ==================== CRAYLO SPIRAL CANVAS SCRIPT (ABOUT TAB) ====================
+    let resizeCrayloCanvas = function() {};
+
+    (function () {
+      const TWO_PI = Math.PI * 2;
+      const DEFAULT_IMAGES = [
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/5f084e5a-2e3f-4239-be1a-5084a6dcef00/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/3b42034b-897e-456d-cb00-1f2cf0aa4700/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/c84f3e45-635f-4eaa-4e24-730098b55500/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/9652cf81-4644-4471-1122-4e40ef6e2600/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/1640f8fe-2cb1-4026-88e3-10dd0019f400/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/20fd03c3-49d6-408c-3ac9-8c5a6ed2b500/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/4b1ec233-9a09-4483-1adb-404a93094100/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/8fd4d2a3-a363-4658-d6ee-84790bc8f300/w=800"
+      ];
+
+      const config = {
+        turns: 3.5, speed: 1.2, spacing: 5, spread: 5, sizeAttenuation: 2, imageSize: 160, fadeIn: 15, fadeOut: 10, cornerRadius: 5
+      };
+
+      const container = document.getElementById("canvas-container");
+      const canvas = document.getElementById("spiral-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      let loadedImages = DEFAULT_IMAGES.map((src) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.src = src;
+        return img;
+      });
+
+      let progress = 0;
+      let lastTime = 0;
+      let dpr = Math.min(2, window.devicePixelRatio || 1);
+      let w = 0, h = 0;
+
+      resizeCrayloCanvas = function() {
+        if (!container) return;
+        w = container.clientWidth || 600;
+        h = container.clientHeight || 380;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
+      };
+
+      resizeCrayloCanvas();
+      window.addEventListener("resize", resizeCrayloCanvas);
+
+      const spiral = (n, R) => {
+        const ang = n * config.turns * TWO_PI;
+        const rad = R * (1 - n);
+        return { x: rad * Math.cos(ang), y: -rad * Math.sin(ang) };
+      };
+
+      const M = 2000;
+      const cum = new Float32Array(M + 1);
+      let prev = spiral(0, 1);
+      for (let k = 1; k <= M; k++) {
+        const pt = spiral(k / M, 1);
+        const dx = pt.x - prev.x;
+        const dy = pt.y - prev.y;
+        cum[k] = cum[k - 1] + Math.sqrt(dx * dx + dy * dy);
+        prev = pt;
+      }
+      const total = cum[M] || 1;
+      const K = 1024;
+      const nForArc = new Float32Array(K + 1);
+      let j = 0;
+      for (let a = 0; a <= K; a++) {
+        const target = (a / K) * total;
+        while (j < M && cum[j + 1] < target) j++;
+        const seg = cum[j + 1] - cum[j];
+        const f2 = seg > 0 ? (target - cum[j]) / seg : 0;
+        nForArc[a] = (j + f2) / M;
+      }
+
+      const arcToN = (s) => {
+        const x = Math.max(0, Math.min(K, s * K));
+        const i = Math.floor(x);
+        const a = nForArc[i];
+        const b = nForArc[Math.min(i + 1, K)];
+        return a + (b - a) * (x - i);
+      };
+
+      const roundRect = (c, x, y, rw, rh, r) => {
+        const rr = Math.min(r, rw / 2, rh / 2);
+        c.beginPath();
+        c.moveTo(x + rr, y);
+        c.arcTo(x + rw, y, x + rw, y + rh, rr);
+        c.arcTo(x + rw, y + rh, x, y + rh, rr);
+        c.arcTo(x, y + rh, x, y, rr);
+        c.arcTo(x, y, x + rw, y, rr);
+        c.closePath();
+      };
+
+      function draw(now) {
+        const dt = lastTime ? (now - lastTime) / 1000 : 0;
+        lastTime = now;
+        const f = Math.min(dt, 0.1);
+
+        progress = (progress + config.speed * f) % 100;
+        const L = progress;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const R = 0.48 * Math.min(w, h) * (1 + (config.spread - 1) * 0.18);
+        const nImgs = loadedImages.length || 1;
+
+        const stepFrac = Math.max(0.005, (config.spacing * 0.5) / 100);
+        const slots = Math.min(400, Math.ceil(1 / stepFrac) + 2);
+        const base = L / 100;
+
+        const cards = [];
+        for (let i = 0; i < slots; i++) {
+          const s = (((base + i * stepFrac) % 1) + 1) % 1;
+          const n = arcToN(s);
+          cards.push({ tt: s * 100, n, img: i % nImgs });
+        }
+        cards.sort((a, b) => a.n - b.n);
+
+        for (let k = 0; k < cards.length; k++) {
+          const { tt, n, img: imgIdx } = cards[k];
+          const p = spiral(n, R);
+          const dist = Math.sqrt(p.x * p.x + p.y * p.y);
+
+          let opacity = 1;
+          if (tt < config.fadeIn) opacity = tt / config.fadeIn;
+          else if (tt > 100 - config.fadeOut) opacity = (100 - tt) / config.fadeOut;
+          if (opacity < 0.01) continue;
+
+          const scale = config.sizeAttenuation > 0
+            ? Math.pow(Math.min(dist / R, 1), config.sizeAttenuation * 0.5)
+            : 1;
+
+          const p2 = spiral(Math.min(n + 0.001, 1), R);
+          const angle = Math.atan2(p2.y - p.y, p2.x - p.x);
+
+          const el = loadedImages[imgIdx];
+          const ready = el && el.complete && el.naturalWidth > 0;
+          const aspect = ready ? el.naturalWidth / el.naturalHeight : 1;
+          let cw = config.imageSize * scale;
+          let ch = cw / aspect;
+          if (aspect < 1) {
+            ch = config.imageSize * scale;
+            cw = ch * aspect;
+          }
+
+          const x = cx + p.x;
+          const y = cy + p.y;
+          const rad = (config.cornerRadius / 20) * (Math.min(cw, ch) / 2);
+
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.globalAlpha = opacity;
+          roundRect(ctx, -cw / 2, -ch / 2, cw, ch, rad);
+          ctx.clip();
+          if (ready) {
+            ctx.drawImage(el, -cw / 2, -ch / 2, cw, ch);
+          } else {
+            ctx.fillStyle = "#E5E5E5";
+            ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+          }
+          ctx.restore();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      requestAnimationFrame(draw);
+    })();
+
+    // ==================== FUTRYX / SERVICES TAB SCRIPTS ====================
+    let resizeReactiveCanvas = function() {};
+
+    (function () {
+      const canvas = document.getElementById('reactiveCanvas');
+      const host = document.getElementById('hero-host');
+      if (!canvas || !host) return;
+      const ctx = canvas.getContext('2d', { alpha: false });
+
+      let width, height, dpr;
+      let mouse = { x: 200, y: 200, targetX: 200, targetY: 200 };
+      let cfg = { linesNum: 40, bias: 0.5 };
+
+      resizeReactiveCanvas = function() {
+        dpr = window.devicePixelRatio || 1;
+        width = host.clientWidth;
+        height = host.clientHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      window.addEventListener('resize', resizeReactiveCanvas);
+      resizeReactiveCanvas();
+
+      host.addEventListener('mousemove', (e) => {
+        const rect = host.getBoundingClientRect();
+        mouse.targetX = e.clientX - rect.left;
+        mouse.targetY = e.clientY - rect.top;
+      });
+
+      const vec = (x, y) => ({ x, y });
+      const vecAdd = (a, b) => ({ x: a.x + b.x, y: a.y + b.y });
+      const vecSub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y });
+      const vecMult = (a, s) => ({ x: a.x * s, y: a.y * s });
+      const vecLerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const clamp = (v, mn, mx) => Math.max(mn, Math.min(mx, v));
+      const map = (v, a, b, c, d) => ((v - a) / (b - a)) * (d - c) + c;
+
+      function drawReactiveLines() {
+        mouse.x += (mouse.targetX - mouse.x) * 0.05;
+        mouse.y += (mouse.targetY - mouse.y) * 0.1;
+
+        ctx.fillStyle = "rgb(10, 10, 10)";
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.save();
+        ctx.translate(width / 2, height / 2);
+
+        let s = width < 500;
+        let u = s ? 0.8 * height : 0;
+        let d = s ? 1.5 : 0.7;
+
+        let c = vec(width, -(1.1 * height) + u);
+        let f = vec(0, 2 * height);
+        let g = vec(-width, -height + u);
+
+        let h = clamp(map(mouse.y, 0, height, 2, 45), 2, 45);
+        cfg.linesNum = lerp(cfg.linesNum, h, 0.1);
+
+        let b = clamp(map(mouse.x, 0, width, 0.6, 0.4), 0.4, 0.6);
+        cfg.bias = lerp(cfg.bias, b, 0.05);
+
+        ctx.strokeStyle = "#7000FF";
+        ctx.lineWidth = 1;
+
+        for (let t = 0; t < cfg.linesNum; t++) {
+          let r = t / (cfg.linesNum - 1);
+          let lineEnd = vec(lerp(f.x, g.x, 1 - r * r), lerp(f.y, g.y, 1 - r * r));
+          let l = vecAdd(vecMult(c, 0.5), vecMult(lineEnd, 0.5));
+          let dispTarget = vecMult(vecAdd(f, l), 0.5);
+
+          let mid = vecLerp(c, lineEnd, 0.5);
+          let sub = vecSub(dispTarget, mid);
+
+          ctx.beginPath();
+          for (let n = 0; n <= 50; n++) {
+            let o = n / 50;
+            let uVec = vecLerp(c, lineEnd, o);
+            let intensity = 2 * Math.pow(o, d * (1 - cfg.bias) * 2) * Math.pow(1 - o, d * cfg.bias * 2);
+            let cv = vecAdd(uVec, vecMult(sub, intensity));
+            n === 0 ? ctx.moveTo(cv.x, cv.y) : ctx.lineTo(cv.x, cv.y);
+          }
+          ctx.stroke();
+        }
+
+        ctx.restore();
+
+        ctx.save();
+        let maxDim = Math.max(width, height) / 2;
+        ctx.translate(width / 2, height / 2);
+        let grad = ctx.createRadialGradient(0, 0, 0, 0, 0, maxDim);
+        grad.addColorStop(0, "rgba(10,10,10,0)");
+        grad.addColorStop(0.5, "rgba(10,10,10,0.2)");
+        grad.addColorStop(1, "rgba(10,10,10,0.85)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(-maxDim, -maxDim, width * 2, height * 2);
+        ctx.restore();
+
+        requestAnimationFrame(drawReactiveLines);
+      }
+
+      requestAnimationFrame(drawReactiveLines);
+
+      // Reveal Section Hover & Click Interactions
+      const revealSection = document.getElementById('revealSection');
+      const hoverBox = document.getElementById('hoverImageBox');
+      const revealItems = document.querySelectorAll('.reveal-item-wrap');
+      const imageSlides = document.querySelectorAll('.hover-img-slide');
+
+      let currentX = 0, currentY = 0;
+      let targetX = 0, targetY = 0;
+      const offsetX = 250; 
+
+      revealSection.addEventListener('mousemove', (e) => {
+        const rect = revealSection.getBoundingClientRect();
+        targetX = e.clientX - rect.left + offsetX;
+        targetY = e.clientY - rect.top;
+      });
+
+      function updateHoverBoxPosition() {
+        currentX += (targetX - currentX) * 0.15;
+        currentY += (targetY - currentY) * 0.15;
+        hoverBox.style.left = `${currentX}px`;
+        hoverBox.style.top = `${currentY}px`;
+        requestAnimationFrame(updateHoverBoxPosition);
+      }
+      requestAnimationFrame(updateHoverBoxPosition);
+
+      revealItems.forEach((item, index) => {
+        const span = item.querySelector('.reveal-span');
+
+        item.addEventListener('mouseenter', () => {
+          hoverBox.classList.add('active');
+          span.style.color = '#000000';
+          span.style.transition = 'color 0.2s ease';
+
+          imageSlides.forEach((slide, sIdx) => {
+            if (sIdx === index) {
+              slide.style.transform = 'translateY(0%)';
+            } else if (sIdx < index) {
+              slide.style.transform = 'translateY(-100%)';
+            } else {
+              slide.style.transform = 'translateY(100%)';
+            }
+          });
+        });
+
+        item.addEventListener('mouseleave', () => {
+          if (!item.classList.contains('expanded')) {
+            span.style.color = '#8C929A';
+          }
+        });
+
+        item.addEventListener('click', () => {
+          const isAlreadyExpanded = item.classList.contains('expanded');
+
+          revealItems.forEach(otherItem => {
+            if (otherItem !== item) {
+              otherItem.classList.remove('expanded');
+              otherItem.querySelector('.reveal-span').style.color = '#8C929A';
+            }
+          });
+
+          if (isAlreadyExpanded) {
+            item.classList.remove('expanded');
+            span.style.color = '#000000';
+          } else {
+            item.classList.add('expanded');
+            span.style.color = '#000000';
+          }
+        });
+      });
+
+      revealSection.addEventListener('mouseleave', () => {
+        hoverBox.classList.remove('active');
+      });
+    })();
+
+    // ==================== PROJECTS IMMERSIVE SHOWCASE SCRIPT ====================
+    (function () {
+      const wrapper = document.querySelector(".projects-window-wrapper");
+      if (!wrapper) return;
+
+      const filterBtns = wrapper.querySelectorAll(".filter-btn");
+      const items = wrapper.querySelectorAll(".showcase-item");
+      const slides = wrapper.querySelectorAll(".viewport-slide");
+
+      function setActiveProject(index) {
+        items.forEach(it => {
+          if (parseInt(it.getAttribute("data-index")) === index) {
+            it.classList.add("active");
+          } else {
+            it.classList.remove("active");
+          }
+        });
+
+        slides.forEach(slide => {
+          if (parseInt(slide.getAttribute("data-index")) === index) {
+            slide.classList.add("active");
+          } else {
+            slide.classList.remove("active");
+          }
+        });
+      }
+
+      items.forEach(item => {
+        item.addEventListener("click", () => {
+          const idx = parseInt(item.getAttribute("data-index"));
+          setActiveProject(idx);
+        });
+      });
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const filter = btn.getAttribute("data-filter");
+          let firstVisibleIdx = -1;
+
+          items.forEach(item => {
+            const cat = item.getAttribute("data-category");
+            const idx = parseInt(item.getAttribute("data-index"));
+
+            if (filter === "all" || cat === filter) {
+              item.classList.remove("hidden");
+              if (firstVisibleIdx === -1) firstVisibleIdx = idx;
+            } else {
+              item.classList.add("hidden");
+            }
+          });
+
+          if (firstVisibleIdx !== -1) {
+            setActiveProject(firstVisibleIdx);
+          }
+        });
+      });
+    })();
+
+    // ==================== SPIN IMAGE ORBIT SCRIPT (CLIENTS TAB) ====================
+    let updateSpinDims = function() {};
+
+    (function () {
+      const IMAGES = [
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/ed7b1c40-3332-43d8-a9eb-4615ef341b00/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/bd541261-75be-469c-7dc0-dae0ce81c400/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/7d4d2641-d6a8-4fef-e85c-b12ed100d500/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/933a7615-f4b6-4eae-8ed1-705fa0e24400/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/31afae9c-5ba3-4ec3-2534-ed8198ed1100/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/859c75ea-953e-489e-be61-91a03a35d700/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/e60dd7f7-a44f-40a7-df62-095b19cd8700/w=800",
+        "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/eec164e9-23f8-4f87-b48a-a208fa806100/w=800"
+      ];
+
+      const config = {
+        imageWidth: 120, imageHeight: 120, direction: "anticlockwise", path: "curved", xCurve: 63, yCurve: -47, speed: 3, rounded: 3, orbitWidthPct: 60
+      };
+
+      const container = document.getElementById("spin-container");
+      const stage = document.getElementById("spin-stage");
+      if (!container || !stage) return;
+
+      stage.style.transform = `rotateY(${config.xCurve}deg) rotateX(${-config.yCurve}deg)`;
+
+      let W = container.clientWidth || 700;
+      let H = container.clientHeight || 380;
+
+      const cardEls = IMAGES.map((src) => {
+        const el = document.createElement("div");
+        el.className = "orbit-card";
+        el.style.width = `${config.imageWidth}px`;
+        el.style.height = `${config.imageHeight}px`;
+        el.style.backgroundImage = `url(${src})`;
+        
+        const radius = (Math.max(0, Math.min(20, config.rounded)) / 20) * (Math.min(config.imageWidth, config.imageHeight) / 2);
+        el.style.borderRadius = `${radius}px`;
+
+        stage.appendChild(el);
+        return el;
+      });
+
+      updateSpinDims = function() {
+        W = container.clientWidth || 700;
+        H = container.clientHeight || 380;
+      };
+      updateSpinDims();
+      window.addEventListener("resize", updateSpinDims);
+
+      let startTime = null;
+
+      function animate(now) {
+        if (!startTime) startTime = now;
+        const elapsed = (now - startTime) / 1000;
+
+        const totalW = (Math.max(0, Math.min(100, config.orbitWidthPct)) / 100) * W;
+        const a = totalW / 2;
+        const b = a * 0.35;
+
+        const theta0 = Math.atan2(H, W);
+        const dir = config.direction === "anticlockwise" ? -1 : 1;
+        const revsPerSec = Math.max(0, Math.min(20, config.speed)) * 0.05;
+        const orbitPhi = dir * 2 * Math.PI * revsPerSec * elapsed;
+
+        const cx = W / 2;
+        const cy = H / 2;
+        const cosT = Math.cos(theta0);
+        const sinT = Math.sin(theta0);
+
+        const n = cardEls.length;
+
+        cardEls.forEach((el, i) => {
+          const phi = (i / n) * Math.PI * 2 + orbitPhi;
+          const ex = a * Math.cos(phi);
+          const ey = b * Math.sin(phi);
+
+          const x = ex * cosT - ey * sinT;
+          const y = ex * sinT + ey * cosT;
+
+          const left = cx + x - config.imageWidth / 2;
+          const top = cy + y - config.imageHeight / 2;
+
+          const depth = (Math.cos(phi) + 1) / 2;
+          const sf = config.path === "curved" ? 0.6 + 0.8 * depth : 1;
+          const zIndex = Math.round(y);
+
+          el.style.left = `${left}px`;
+          el.style.top = `${top}px`;
+          el.style.transform = `rotateX(${config.yCurve}deg) rotateY(${-config.xCurve}deg) scale(${sf})`;
+          el.style.zIndex = zIndex;
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+
+    // ==================== 3D COVERFLOW GALLERY REVIEWS SCRIPT ====================
+    (function() {
+      const REVIEWS = [
+        {
+          name: "James Walker",
+          role: "VP of Engineering, Vertex",
+          avatar: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/7d4d2641-d6a8-4fef-e85c-b12ed100d500/w=800",
+          stars: "★★★★★",
+          text: "Craylo Creative Studio transformed our digital infrastructure. Their engineering speed and minimal design language elevated our entire platform."
+        },
+        {
+          name: "Olivia Carter",
+          role: "Design Director, Monolith",
+          avatar: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/933a7615-f4b6-4eae-8ed1-705fa0e24400/w=800",
+          stars: "★★★★★",
+          text: "Working with Craylo felt like unlocking a cheat code for digital product development. Flawless execution with zero back-and-forth friction."
+        },
+        {
+          name: "Amelia Foster",
+          role: "Founder & CEO, Pulse Labs",
+          avatar: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/859c75ea-953e-489e-be61-91a03a35d700/w=800",
+          stars: "★★★★★",
+          text: "Extreme minimalism done right. Their core design systems perform under extreme user load without sacrificing an ounce of visual clarity."
+        },
+        {
+          name: "Benjamin Harris",
+          role: "Lead Architect, Aura Technologies",
+          avatar: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/31afae9c-5ba3-4ec3-2534-ed8198ed1100/w=800",
+          stars: "★★★★★",
+          text: "Their monochrome design approach gave our software brand an iconic identity that stood out instantly in a noisy market."
+        },
+        {
+          name: "Lucas Martin",
+          role: "Head of Product, Hyperion",
+          avatar: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/ed7b1c40-3332-43d8-a9eb-4615ef341b00/w=800",
+          stars: "★★★★★",
+          text: "Uncompromising quality and incredible precision. Craylo built systems that scaled seamlessly with our global enterprise userbase."
+        }
+      ];
+
+      const config = {
+        cardWidth: 340, cardHeight: 340, tilt: 12, sideTilt: 8, gap: 7, moveDur: 0.6, depth: 220, scaleStep: 0.16, maxVisible: 2
+      };
+
+      const stage = document.getElementById("coverflow-stage");
+      const root = document.getElementById("coverflow-root");
+      if (!stage || !root) return;
+
+      const n = REVIEWS.length;
+      let active = 0;
+      let isLocked = false;
+
+      function lockInput() {
+        isLocked = true;
+        setTimeout(() => { isLocked = false; }, config.moveDur * 1000);
+      }
+
+      const cardNodes = REVIEWS.map((rev, i) => {
+        const card = document.createElement("div");
+        card.className = "coverflow-card";
+
+        card.innerHTML = `
+          <div class="card-avatar-wrapper">
+            <img class="card-avatar" src="${rev.avatar}" alt="${rev.name}" draggable="false" />
+          </div>
+          <div class="card-stars">${rev.stars}</div>
+          <div class="card-review">“${rev.text}”</div>
+          <div class="card-author">
+            <h4>${rev.name}</h4>
+            <span>${rev.role}</span>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          if (isLocked) return;
+          if (i !== active) {
+            lockInput();
+            active = i;
+            updateCoverflow();
+          }
+        });
+
+        stage.appendChild(card);
+        return card;
+      });
+
+      function updateCoverflow() {
+        cardNodes.forEach((card, i) => {
+          let rel = i - active;
+          if (rel > n / 2) rel -= n;
+          if (rel < -n / 2) rel += n;
+
+          const ax = Math.abs(rel);
+          const visible = ax <= config.maxVisible;
+          const isActive = rel === 0;
+
+          const sc = Math.max(0.4, 1 - ax * config.scaleStep);
+          const tx = rel * (config.gap * 28);
+          const tz = -ax * config.depth;
+          const ry = -rel * config.tilt;
+          const rz = rel * config.sideTilt;
+
+          card.style.transform = `translate(-50%, -50%) translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
+          card.style.opacity = visible ? 1 : 0;
+          card.style.pointerEvents = visible ? "auto" : "none";
+          card.style.cursor = isActive ? "default" : "pointer";
+          card.style.zIndex = Math.round(1000 - ax * 100);
+        });
+      }
+
+      root.addEventListener("keydown", (e) => {
+        if (isLocked) return;
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          lockInput();
+          active = (active + 1) % n;
+          updateCoverflow();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          lockInput();
+          active = (((active - 1) % n) + n) % n;
+          updateCoverflow();
+        }
+      });
+
+      updateCoverflow();
+    })();
+  </script>
+</body>
+</html>
